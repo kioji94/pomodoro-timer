@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="An accessible Pomodoro Timer with configurable work and break sessions.">
+  <meta name="theme-color" content="#d95550">
+  <title>Pomodoro Timer</title>
+  <link rel="icon" href="src/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="src/css/styles.css">
+</head>
+<body data-mode="work">
+  <a class="skip-link" href="#timer-panel">Skip to timer</a>
+  <header class="top">
+    <h1>Pomodoro</h1>
+    <button id="btn-settings" class="ghost" type="button" aria-haspopup="dialog">
+      <span aria-hidden="true">&#9881;</span> Settings
+    </button>
+  </header>
+
+  <main id="timer-panel" class="panel">
+    <div class="tabs" role="tablist" aria-label="Session type">
+      <button role="tab" data-mode="work" aria-selected="true" type="button">Work</button>
+      <button role="tab" data-mode="short" aria-selected="false" type="button">Short Break</button>
+      <button role="tab" data-mode="long" aria-selected="false" type="button">Long Break</button>
+    </div>
+
+    <p class="session-type">Current session: <strong id="session-label">Work</strong></p>
+
+    <div class="dial">
+      <svg viewBox="0 0 240 240" aria-hidden="true" focusable="false">
+        <circle class="ring-bg" cx="120" cy="120" r="108"/>
+        <circle id="ring-progress" class="ring" cx="120" cy="120" r="108"/>
+      </svg>
+      <div id="time" class="time" role="timer" aria-label="Time remaining">25:00</div>
+    </div>
+
+    <div class="controls">
+      <button id="btn-toggle" class="primary" type="button" aria-pressed="false">Start</button>
+      <button id="btn-reset" class="secondary" type="button" aria-label="Reset current session">Reset</button>
+      <button id="btn-skip" class="secondary" type="button" aria-label="Skip to next session">Skip</button>
+    </div>
+
+    <p class="counter">Work sessions completed: <strong id="session-count">0</strong></p>
+
+    <label class="sound-toggle">
+      <input type="checkbox" id="opt-sound" checked> Play sound when a session ends
+    </label>
+    <p class="hint">Shortcuts: <kbd>Space</kbd> start/stop, <kbd>R</kbd> reset, <kbd>S</kbd> skip</p>
+  </main>
+
+  <div id="live-region" class="sr-only" aria-live="polite" role="status"></div>
+
+  <dialog id="settings-dialog" aria-labelledby="settings-title">
+    <form id="settings-form" method="dialog">
+      <h2 id="settings-title">Settings</h2>
+      <label>Work (minutes) <input name="work" type="number" min="1" max="180" required></label>
+      <label>Short break (minutes) <input name="short" type="number" min="1" max="60" required></label>
+      <label>Long break (minutes) <input name="long" type="number" min="1" max="120" required></label>
+      <label>Work sessions before long break <input name="sessionsBeforeLong" type="number" min="2" max="12" required></label>
+      <div class="dialog-actions">
+        <button type="button" id="btn-cancel" class="secondary">Cancel</button>
+        <button type="submit" class="primary">Save</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script type="module" src="src/js/main.js"></script>
+</body>
+</html>
